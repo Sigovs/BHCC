@@ -7,6 +7,7 @@ import re, pathlib, html as H
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 src = (ROOT / 'index15.html').read_text()
 style = src[src.index('<style>') + 7: src.index('</style>')]
+style = re.sub(r'/\*.*?\*/', '', style, flags=re.S)   # no working notes in the client-facing page
 
 def grab(start_pat, tag):
     i = src.index(start_pat)
@@ -91,11 +92,11 @@ sections = [
  ('Satisfied Customers', 'section padding top / bottom', '24 / 32', '24 / 24', 'Nov s6'),
  ('Satisfied Customers', 'credit → heading · heading → photos', '4 · 20', '4 · 16', 'Nov s6.1'),
  ('Reviews', 'section padding top / bottom', '24 / 32', '24 / 32', 'Nov s7.1'),
- ('Reviews', 'heading → reviews · reviews → logos', '40 · 40', '40 · 40', 'Dec s7.2 (equal)'),
+ ('Reviews', 'heading → reviews · reviews → logos', '40 · 40', '40 · 40', ''),
  ('News', 'section padding · heading → subscribe → cards', '24 / 32 · 20 · 20', 'same', 'Nov s8.1'),
  ('Footer', 'padding · column heading → links · social icons', '40 / 24 · 8 · 12', '40 / 24 · 16 · 12', 'Nov s9'),
 ]
-sec_rows = '\n'.join(f'<tr><td>{H.escape(a)}</td><td>{H.escape(b)}</td><td>{H.escape(c)}</td><td>{H.escape(d)}</td><td>{H.escape(e)}</td></tr>' for a,b,c,d,e in sections)
+sec_rows = '\n'.join(f'<tr><td>{H.escape(a)}</td><td>{H.escape(b)}</td><td>{H.escape(c)}</td><td>{H.escape(d)}</td></tr>' for a,b,c,d,e in sections)
 
 sp = '\n'.join(f'<div class="ds-sp"><span class="ds-bar" style="width:{v}px"></span><b>{v}px</b><small>{H.escape(u)}</small></div>' for v, u in spacing)
 
@@ -112,9 +113,9 @@ page = f'''<!doctype html>
 <link rel="icon" href="assets/images/favicon-32.png" type="image/png">
 <link rel="stylesheet" href="assets/css/tokens.css?v=11">
 <style>
-/* ===== index15 styles, copied verbatim by tools/build-ds.py ===== */
+
 {style}
-/* ===== design-system page chrome ===== */
+
 body {{ background: var(--dark); color: var(--cream); }}
 .ds {{ max-width: 1200px; margin: 0 auto; padding: 56px var(--container-pad) 96px; }}
 .ds-head h1 {{ font-family: var(--font-display); font-weight: 400; font-size: var(--fs-h2); line-height: 1.04; color: #fff; }}
@@ -155,6 +156,9 @@ body {{ background: var(--dark); color: var(--cream); }}
 .ds-lang .lang__menu a {{ color: var(--ink-soft-on-dark) !important; }}
 .ds-lang .lang__menu a[aria-current="true"] {{ color: #fff !important; }}
 .ds-row .hero__ctas {{ margin: 0; display: inline-flex; }}
+.ds-how ol {{ margin: 0; padding-left: 22px; max-width: 82ch; }}
+.ds-how li {{ margin-bottom: 14px; color: var(--cream); font-size: var(--fs-body); line-height: 1.65; }}
+.ds-how li b {{ color: #fff; }}
 .ds-rules li {{ margin: 0 0 10px 18px; list-style: disc; color: var(--cream); font-size: var(--fs-body); line-height: 1.6; }}
 @media (max-width: 760px) {{ .ds-type {{ grid-template-columns: 1fr; gap: 8px; }} .ds-sp {{ grid-template-columns: 80px 50px 1fr; }} }}
 </style>
@@ -163,8 +167,19 @@ body {{ background: var(--dark); color: var(--cream); }}
 <main class="ds">
   <header class="ds-head">
     <h1>Beverly Hills Car Club — Design System</h1>
-    <p>Every size, colour and component on the homepage comes from this page. A change is made here, to a role, and applies everywhere that role appears — never to one element. Built from the live preview: <a href="index15.html">index15</a>.</p>
+    <p>Every size, colour, space and component on the homepage comes from this page.</p>
   </header>
+
+  <section class="ds-sec ds-how">
+    <h2>How this works</h2>
+    <ol>
+      <li><b>Everything on the page has a role.</b> "Featured Classics", "WE BUY CLASSIC CARS!" and "News &amp; Events" are all a <i>section heading</i>. "SATISFIED CUSTOMERS" and "ALEX MANOS, FOUNDER" are both a <i>label</i>. Each role has one font, one size and one colour, listed below.</li>
+      <li><b>A change is made to the role, not to one element.</b> If a section heading should be bigger, every section heading gets bigger. That is what keeps the page consistent: the same kind of text always looks the same.</li>
+      <li><b>Spacing works the same way.</b> There is one scale. Space inside a block (heading to its text) is always smaller than space between blocks (one section to the next). That difference is what makes each section read as one unit. Tightening one gap on its own breaks that, so a spacing change is made to the scale and applies to every section.</li>
+      <li><b>Components are reused, not redrawn.</b> The red "Sell Your Car" button is the reference for every action button; the search box, Email Alerts and Subscribe take its colour and shape. A button looks the same wherever it appears.</li>
+      <li><b>How to ask for a change.</b> Name the role and the direction — for example "section headings one step smaller" or "more space between sections" — and mark it on a screenshot. We change it here once, and the whole page follows.</li>
+    </ol>
+  </section>
 
   <section class="ds-sec">
     <h2>Typography</h2>
@@ -182,12 +197,11 @@ body {{ background: var(--dark); color: var(--cream); }}
     <h2>Spacing</h2>
     <p class="ds-note">One scale. Space inside a group is always smaller than the space between groups — that is what makes a section read as one block. Spacing changes go to this scale, once, for the whole page.</p>
     {sp}
-    <span class="ds-label">Section by section — what is on the page now (px, measured on index15) and the client round each one came from</span>
+    <span class="ds-label">Section by section (px)</span>
     <div class="ds-tablewrap"><table class="ds-table">
-      <thead><tr><th>Section</th><th>Between</th><th>Desktop 1440</th><th>Phone 390</th><th>Requested</th></tr></thead>
+      <thead><tr><th>Section</th><th>Between</th><th>Desktop</th><th>Phone</th></tr></thead>
       <tbody>{sec_rows}</tbody>
     </table></div>
-    <p class="ds-note" style="margin-top:16px">Page height at 1440: 6,856px (index7, August) → 5,440px (index13, October) → 4,703px (index15, now). Every round so far has asked for less space; the values above are the result and are now fixed as the system.</p>
   </section>
 
   <section class="ds-sec">
