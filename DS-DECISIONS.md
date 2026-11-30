@@ -217,3 +217,12 @@ restyling the heading as a label — tried, reverted by Alex. Explain in the cli
 - Sized to MATCH the serif H2 optically, not in px: Inter Tight x-height ≈ .53em vs Cormorant ≈ .40em,
   so sans `clamp(21px … 30px)` sits level with serif 40px. Measured x-height equal at 390/880/1280/1440
   (11/13/15/15px both). Rule: any sans heading beside serif headings is sized by x-height.
+
+## LOGO ROW (Dec s7)  ·  rule
+- Order (client): Hemmings · eBay · Trustpilot · Google · 911 & Porsche World.
+- Brand colours, never recoloured to a single tone. Not links.
+- On graphite a logo uses the brand's dark-ground variant; if the client's file sits on white, the white is
+  knocked out and its black/grey parts go to cream (911 & Porsche World: client's 337×62 PNG → transparent;
+  ask for SVG). Red stays red.
+- One OPTICAL height: wordmarks 30px, wide/stacked marks up to 34px so they read level.
+- Spacing (Dec s7.2): credit heading → reviews 40 · reviews → logo row 40 (equal).

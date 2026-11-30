@@ -1718,6 +1718,46 @@
   .section--featured .card .card__desc { font-size: var(--fs-body-lg); color: var(--cream); line-height: 1.75; }
   @media (min-width: 761px) { .section--featured .card .card__desc { min-height: calc(2 * 1.75em); } }
 
+  /* client Dec s9.1: footer picker = header picker (same component, opens upward) */
+  .lang--footer { position: relative; }
+  .lang--footer .lang__btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px;
+    border: 1px solid var(--rule-dark); background: transparent; color: var(--cream); font: inherit; font-size: .95rem; font-weight: 500; cursor: pointer;
+    transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+  .lang--footer .lang__btn:hover, .lang--footer.is-open .lang__btn { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.28); }
+  .lang--footer .lang__flag { width: 20px; height: 15px; border-radius: 2px; object-fit: cover; box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
+  .lang--footer .lang__code { letter-spacing: .04em; }
+  .lang--footer .nav-caret { display: inline-block; margin-left: 2px; }
+  .lang--footer .lang__menu { position: absolute; right: 0; bottom: calc(100% + 10px); width: 380px; max-width: calc(100vw - 32px); padding: 12px; z-index: 70;
+    background: var(--dark); border: 1px solid var(--rule-dark); border-radius: 12px; box-shadow: 0 16px 40px -12px rgba(0,0,0,.6);
+    opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease), visibility 0s var(--dur); }
+  .lang--footer.is-open .lang__menu { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .lang--footer ul.lang__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(10, auto); grid-auto-flow: column; gap: 2px 8px; }
+  .lang--footer .lang__list a { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 8px; font-size: .9rem; color: var(--ink-soft-on-dark); }
+  .lang--footer .lang__list a:hover { color: #fff; background: rgba(255,255,255,.08); }
+  .lang--footer .lang__list a[aria-current="true"] { color: #fff; font-weight: 600; background: rgba(255,255,255,.06); }
+  .lang--footer .lang__list img { width: 20px; height: 15px; border-radius: 2px; object-fit: cover; flex: none; box-shadow: 0 0 0 1px rgba(255,255,255,.14); }
+  @media (max-width: 760px) { .lang--footer .lang__menu { right: auto; left: 0; } .lang--footer ul.lang__list { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; max-height: 50vh; overflow-y: auto; } }
+
+  /* client Dec s8 (literal):
+     1 sub-heading as "Stories from the showroom;" + a dash list
+     2 Subscribe button = the Sell Your Car button (btn--sell)
+     3 "Subscribe to our E-Mail Alerts" in the Sell Your Car button face: Inter Tight 700, white
+     4 We Buy card photo = his Mercedes Gullwing (Alex in the door) */
+  .news__subs { list-style: none; margin: 4px 0 0; padding: 0; color: var(--cream); font-size: var(--fs-body-lg); line-height: 1.55; }
+  .news__subs li::before { content: "– "; color: var(--ink-soft-on-dark); }
+  .page .news .news__subscribe-btn.btn--sell { height: 48px; min-width: 0; padding-inline: 28px; }
+  .page .news .news__subscribe label.news__subscribe-h { font-family: var(--font-sans); font-weight: 700; font-size: var(--fs-body-lg); letter-spacing: 0; line-height: 1.3; color: #fff; }
+  .page .npost--promo .npost__promo-img { object-position: 70% 50%; }
+
+  /* client Dec s7.3 + DS LOGO ROW: brand colours, one optical height, not links. 911 & Porsche World is a wide
+     two-line wordmark — 34px tall reads level with the 30px marks beside it. */
+  .page .reviews .press__logo--pw { height: 34px; width: auto; }
+
+  /* client Dec s7.2: equal space heading -> reviews -> logos, more after the heading: 40 / 40 */
+  .reviews h2.reviews__h { margin-bottom: 40px; }
+  .page .reviews .reviews__marquee + .shell { padding-top: 40px; }
+  .page .reviews .reviews__marquee + .shell .press { margin-top: 0; }
+
   /* client Dec s6.1 (Alex's reading: just the typeface): Real Sellers… in the SATISFIED CUSTOMERS face,
      Inter Tight — size (40) and case unchanged. */
   /* optical match: Inter Tight x-height ≈ .53em vs Cormorant ≈ .40em, so 40px serif reads like ~30px sans.
@@ -2276,7 +2316,7 @@ body { background: var(--dark); color: var(--cream); }
 <tr><td>Satisfied Customers</td><td>section padding top / bottom</td><td>24 / 32</td><td>24 / 24</td><td>Nov s6</td></tr>
 <tr><td>Satisfied Customers</td><td>credit → heading · heading → photos</td><td>4 · 20</td><td>4 · 16</td><td>Nov s6.1</td></tr>
 <tr><td>Reviews</td><td>section padding top / bottom</td><td>24 / 32</td><td>24 / 32</td><td>Nov s7.1</td></tr>
-<tr><td>Reviews</td><td>heading → reviews · reviews → logos</td><td>20 · 78</td><td>20 · 78</td><td>Dec s7.2 — to be made equal</td></tr>
+<tr><td>Reviews</td><td>heading → reviews · reviews → logos</td><td>40 · 40</td><td>40 · 40</td><td>Dec s7.2 (equal)</td></tr>
 <tr><td>News</td><td>section padding · heading → subscribe → cards</td><td>24 / 32 · 20 · 20</td><td>same</td><td>Nov s8.1</td></tr>
 <tr><td>Footer</td><td>padding · column heading → links · social icons</td><td>40 / 24 · 8 · 12</td><td>40 / 24 · 16 · 12</td><td>Nov s9</td></tr></tbody>
     </table></div>
@@ -2376,7 +2416,7 @@ body { background: var(--dark); color: var(--cream); }
         <p class="news__subscribe-p">New arrivals in your inbox, before they reach the showroom floor.</p>
         <div class="news__subscribe-row">
           <input id="alerts-email" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
-          <button class="btn news__subscribe-btn" type="submit">Subscribe</button>
+          <button class="btn btn--secondary btn--sell news__subscribe-btn" type="submit">Subscribe</button>
         </div>
       </form></div>
   </section>
@@ -2392,7 +2432,7 @@ body { background: var(--dark); color: var(--cream); }
   <section class="ds-sec">
     <h2>Promo card</h2>
     <div class="news"><div class="ds-promo"><a class="npost npost--promo" href="/sell-your-car.htm" aria-label="Sell your car to Alex Manos">
-        <figure><img class="npost__promo-img" src="assets/images/founder-ferrari.jpg" alt="Alex Manos seated in a red Ferrari 308" loading="lazy" width="1200" height="1077"></figure>
+        <figure><img class="npost__promo-img" src="assets/images/news/alex-gullwing.jpg" alt="Alex Manos with a Mercedes-Benz 300SL Gullwing" loading="lazy" width="777" height="577"></figure>
         <span class="btn btn--secondary btn--sell npost__btn">Sell Your Car</span>
       </a></div></div>
   </section>
@@ -2405,6 +2445,7 @@ body { background: var(--dark); color: var(--cream); }
       <li>Inside a group is always tighter than between groups.</li>
       <li>No text below 14px. No red text on dark.</li>
       <li>Photos keep their proportions; bands are not cropped to save height.</li>
+      <li>Logos: brand colours, one optical height (30px, wide marks up to 34px), never links. On dark, use the brand's dark-ground version or knock out the white.</li>
     </ul>
   </section>
 </main>

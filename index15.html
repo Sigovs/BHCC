@@ -1724,6 +1724,46 @@
   .section--featured .card .card__desc { font-size: var(--fs-body-lg); color: var(--cream); line-height: 1.75; }
   @media (min-width: 761px) { .section--featured .card .card__desc { min-height: calc(2 * 1.75em); } }
 
+  /* client Dec s9.1: footer picker = header picker (same component, opens upward) */
+  .lang--footer { position: relative; }
+  .lang--footer .lang__btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px;
+    border: 1px solid var(--rule-dark); background: transparent; color: var(--cream); font: inherit; font-size: .95rem; font-weight: 500; cursor: pointer;
+    transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+  .lang--footer .lang__btn:hover, .lang--footer.is-open .lang__btn { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.28); }
+  .lang--footer .lang__flag { width: 20px; height: 15px; border-radius: 2px; object-fit: cover; box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
+  .lang--footer .lang__code { letter-spacing: .04em; }
+  .lang--footer .nav-caret { display: inline-block; margin-left: 2px; }
+  .lang--footer .lang__menu { position: absolute; right: 0; bottom: calc(100% + 10px); width: 380px; max-width: calc(100vw - 32px); padding: 12px; z-index: 70;
+    background: var(--dark); border: 1px solid var(--rule-dark); border-radius: 12px; box-shadow: 0 16px 40px -12px rgba(0,0,0,.6);
+    opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease), visibility 0s var(--dur); }
+  .lang--footer.is-open .lang__menu { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .lang--footer ul.lang__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(10, auto); grid-auto-flow: column; gap: 2px 8px; }
+  .lang--footer .lang__list a { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 8px; font-size: .9rem; color: var(--ink-soft-on-dark); }
+  .lang--footer .lang__list a:hover { color: #fff; background: rgba(255,255,255,.08); }
+  .lang--footer .lang__list a[aria-current="true"] { color: #fff; font-weight: 600; background: rgba(255,255,255,.06); }
+  .lang--footer .lang__list img { width: 20px; height: 15px; border-radius: 2px; object-fit: cover; flex: none; box-shadow: 0 0 0 1px rgba(255,255,255,.14); }
+  @media (max-width: 760px) { .lang--footer .lang__menu { right: auto; left: 0; } .lang--footer ul.lang__list { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; max-height: 50vh; overflow-y: auto; } }
+
+  /* client Dec s8 (literal):
+     1 sub-heading as "Stories from the showroom;" + a dash list
+     2 Subscribe button = the Sell Your Car button (btn--sell)
+     3 "Subscribe to our E-Mail Alerts" in the Sell Your Car button face: Inter Tight 700, white
+     4 We Buy card photo = his Mercedes Gullwing (Alex in the door) */
+  .news__subs { list-style: none; margin: 4px 0 0; padding: 0; color: var(--cream); font-size: var(--fs-body-lg); line-height: 1.55; }
+  .news__subs li::before { content: "– "; color: var(--ink-soft-on-dark); }
+  .page .news .news__subscribe-btn.btn--sell { height: 48px; min-width: 0; padding-inline: 28px; }
+  .page .news .news__subscribe label.news__subscribe-h { font-family: var(--font-sans); font-weight: 700; font-size: var(--fs-body-lg); letter-spacing: 0; line-height: 1.3; color: #fff; }
+  .page .npost--promo .npost__promo-img { object-position: 70% 50%; }
+
+  /* client Dec s7.3 + DS LOGO ROW: brand colours, one optical height, not links. 911 & Porsche World is a wide
+     two-line wordmark — 34px tall reads level with the 30px marks beside it. */
+  .page .reviews .press__logo--pw { height: 34px; width: auto; }
+
+  /* client Dec s7.2: equal space heading -> reviews -> logos, more after the heading: 40 / 40 */
+  .reviews h2.reviews__h { margin-bottom: 40px; }
+  .page .reviews .reviews__marquee + .shell { padding-top: 40px; }
+  .page .reviews .reviews__marquee + .shell .press { margin-top: 0; }
+
   /* client Dec s6.1 (Alex's reading: just the typeface): Real Sellers… in the SATISFIED CUSTOMERS face,
      Inter Tight — size (40) and case unchanged. */
   /* optical match: Inter Tight x-height ≈ .53em vs Cormorant ≈ .40em, so 40px serif reads like ~30px sans.
@@ -2810,12 +2850,12 @@
   <div class="shell">
     <div class="press">
       <div class="press__row" aria-label="As featured in">
+        <!-- client Dec s7.3: order Hemmings, eBay, Trustpilot, Google, 911 & Porsche World (his file, white ground knocked out) -->
         <img class="press__logo press__logo--hemmings" src="assets/images/press/hemmings.svg" alt="Hemmings" loading="lazy">
-        <img class="press__logo press__logo--trustpilot" src="assets/images/press/trustpilot-on-dark.svg" alt="Trustpilot" loading="lazy">
         <img class="press__logo press__logo--ebay" src="assets/images/press/ebay.svg" alt="eBay" loading="lazy">
+        <img class="press__logo press__logo--trustpilot" src="assets/images/press/trustpilot-on-dark.svg" alt="Trustpilot" loading="lazy">
         <img class="press__logo press__logo--google" src="assets/images/press/google.svg" alt="Google" loading="lazy">
-        <!-- Alex Nov19: Total 911 kept (recoloured brand red) in place of Porsche World until the client sends that logo -->
-        <img class="press__logo press__logo--t911" src="assets/images/press/total911-red.svg" alt="Total 911" loading="lazy">
+        <img class="press__logo press__logo--pw" src="assets/images/press/911-porsche-world-on-dark.png" alt="911 &amp; Porsche World" width="337" height="62" loading="lazy">
       </div>
     </div>
   </div>
@@ -2831,7 +2871,12 @@
     <div class="news__head">
       <div class="news__head-lead">
         <h2 class="news__title" id="news-h">News &amp; Events</h2>
-        <p class="news__sub">Stories from the showroom — new arrivals, events and the cars worth keeping.</p>
+        <p class="news__sub">Stories from the showroom;</p>
+        <ul class="news__subs">
+          <li>New arrivals</li>
+          <li>Events</li>
+          <li>And the cars worth keeping</li>
+        </ul>
       </div>
       <div class="news__cta">
         <a class="btn btn--secondary on-dark" href="https://www.beverlyhillscarclub.com/blog.htm">See All Articles <span aria-hidden="true"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></a>
@@ -2847,7 +2892,7 @@
         <p class="news__subscribe-p">New arrivals in your inbox, before they reach the showroom floor.</p>
         <div class="news__subscribe-row">
           <input id="alerts-email" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
-          <button class="btn news__subscribe-btn" type="submit">Subscribe</button>
+          <button class="btn btn--secondary btn--sell news__subscribe-btn" type="submit">Subscribe</button>
         </div>
       </form>
 
@@ -2867,7 +2912,7 @@
       <!-- client Nov19 s8.3: column 3 is a We Buy CTA, not a post. Image: Alex + red Ferrari 308
            (founder-ferrari.jpg) — Alex: it must be the actual red Ferrari, not the DeLorean tile. -->
       <a class="npost npost--promo" href="/sell-your-car.htm" aria-label="Sell your car to Alex Manos">
-        <figure><img class="npost__promo-img" src="assets/images/founder-ferrari.jpg" alt="Alex Manos seated in a red Ferrari 308" loading="lazy" width="1200" height="1077"></figure>
+        <figure><img class="npost__promo-img" src="assets/images/news/alex-gullwing.jpg" alt="Alex Manos with a Mercedes-Benz 300SL Gullwing" loading="lazy" width="777" height="577"></figure>
         <span class="btn btn--secondary btn--sell npost__btn">Sell Your Car</span>
       </a>
     </div>
@@ -2960,23 +3005,38 @@
         </div>
       </form>
 
-      <div class="footer__lang">
-        <label class="sr-only" for="lang">Language</label>
-        <span class="footer__lang-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18z"/></svg>
-        </span>
-        <select id="lang" name="lang">
-          <option value="en" selected>English</option>
-          <option value="nl">Nederlands</option>
-          <option value="fr">Français</option>
-          <option value="de">Deutsch</option>
-          <option value="it">Italiano</option>
-          <option value="ru">Русский</option>
-          <option value="es">Español</option>
-        </select>
-        <span class="footer__lang-chev" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
-        </span>
+      <!-- client Dec s9.1: the footer language picker is the header one, exactly — same flags, list and note;
+           it opens upward from the bottom of the page -->
+      <div class="footer__lang lang lang--footer">
+        <button class="lang__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language: English">
+          <img class="lang__flag" src="assets/images/flags/en-us.svg" alt="" width="20" height="15">
+          <span class="lang__code">EN</span><span class="nav-caret" aria-hidden="true"></span>
+        </button>
+        <div class="lang__menu lang__menu--up">
+            <p class="lang__note">Translations are done automatically and may contain inaccuracies.</p>
+            <ul class="lang__list">
+            <li><a href="#" data-lang="da" data-flag="da" lang="da"><img src="assets/images/flags/da.svg" alt="" width="20" height="15">Dansk</a></li>
+            <li><a href="#" data-lang="de" data-flag="de" lang="de"><img src="assets/images/flags/de.svg" alt="" width="20" height="15">Deutsch</a></li>
+            <li><a href="#" data-lang="en" data-flag="en-us" lang="en" aria-current="true"><img src="assets/images/flags/en-us.svg" alt="" width="20" height="15">English</a></li>
+            <li><a href="#" data-lang="es" data-flag="es" lang="es"><img src="assets/images/flags/es.svg" alt="" width="20" height="15">Español</a></li>
+            <li><a href="#" data-lang="fr" data-flag="fr" lang="fr"><img src="assets/images/flags/fr.svg" alt="" width="20" height="15">Français</a></li>
+            <li><a href="#" data-lang="it" data-flag="it" lang="it"><img src="assets/images/flags/it.svg" alt="" width="20" height="15">Italiano</a></li>
+            <li><a href="#" data-lang="nl" data-flag="nl" lang="nl"><img src="assets/images/flags/nl.svg" alt="" width="20" height="15">Nederlands</a></li>
+            <li><a href="#" data-lang="no" data-flag="no" lang="no"><img src="assets/images/flags/no.svg" alt="" width="20" height="15">Norsk</a></li>
+            <li><a href="#" data-lang="pl" data-flag="pl" lang="pl"><img src="assets/images/flags/pl.svg" alt="" width="20" height="15">Polski</a></li>
+            <li><a href="#" data-lang="pt" data-flag="pt" lang="pt"><img src="assets/images/flags/pt.svg" alt="" width="20" height="15">Português</a></li>
+            <li><a href="#" data-lang="fi" data-flag="fi" lang="fi"><img src="assets/images/flags/fi.svg" alt="" width="20" height="15">Suomi</a></li>
+            <li><a href="#" data-lang="sv" data-flag="sv" lang="sv"><img src="assets/images/flags/sv.svg" alt="" width="20" height="15">Svenska</a></li>
+            <li><a href="#" data-lang="tr" data-flag="tr" lang="tr"><img src="assets/images/flags/tr.svg" alt="" width="20" height="15">Türkçe</a></li>
+            <li><a href="#" data-lang="el" data-flag="el" lang="el"><img src="assets/images/flags/el.svg" alt="" width="20" height="15">Ελληνικά</a></li>
+            <li><a href="#" data-lang="ru" data-flag="ru" lang="ru"><img src="assets/images/flags/ru.svg" alt="" width="20" height="15">Русский</a></li>
+            <li><a href="#" data-lang="he" data-flag="iw" lang="he"><img src="assets/images/flags/iw.svg" alt="" width="20" height="15">עברית</a></li>
+            <li><a href="#" data-lang="ar" data-flag="ar" lang="ar"><img src="assets/images/flags/ar.svg" alt="" width="20" height="15">العربية</a></li>
+            <li><a href="#" data-lang="ja" data-flag="ja" lang="ja"><img src="assets/images/flags/ja.svg" alt="" width="20" height="15">日本語</a></li>
+            <li><a href="#" data-lang="ko" data-flag="ko" lang="ko"><img src="assets/images/flags/ko.svg" alt="" width="20" height="15">한국어</a></li>
+            <li><a href="#" data-lang="zh" data-flag="zh-CN" lang="zh"><img src="assets/images/flags/zh-CN.svg" alt="" width="20" height="15">中文</a></li>
+            </ul>
+          </div>
       </div>
     </div>
 
@@ -3340,23 +3400,34 @@
 </script>
 
 <script>
-  /* client Nov19 s1.4: mock language picker — marks the choice and shows its code on the button.
-     No translation here; GTranslate does that on the live site. */
+  /* client Nov19 s1.4 / Dec s1.2 / Dec s9.1: mock language picker — header (hover) and footer (click) share the
+     choice: flag + code on both buttons, current item marked in both lists. No translation in the preview. */
   (() => {
-    const lang = document.querySelector('.hdr__nav .lang');
-    if (!lang) return;
-    const btn = lang.querySelector('.lang__btn'), code = lang.querySelector('.lang__code');
-    btn.addEventListener('click', e => e.preventDefault());
-    const flag = lang.querySelector('.lang__flag');
-    lang.querySelectorAll('.lang__menu a').forEach(a => a.addEventListener('click', e => {
-      e.preventDefault();
-      lang.querySelectorAll('.lang__menu a').forEach(x => x.removeAttribute('aria-current'));
-      a.setAttribute('aria-current', 'true');
-      code.textContent = a.dataset.lang.toUpperCase();
-      if (flag) flag.src = 'assets/images/flags/' + a.dataset.flag + '.svg';
-      btn.setAttribute('aria-label', 'Language: ' + a.textContent);
-      a.blur(); btn.blur();
-    }));
+    const pickers = [...document.querySelectorAll('.lang')];
+    if (!pickers.length) return;
+    const pick = (code, flagName, label) => pickers.forEach(p => {
+      p.querySelectorAll('.lang__list a').forEach(x => x.toggleAttribute('aria-current', x.dataset.lang === code));
+      p.querySelectorAll('.lang__list a[aria-current]').forEach(x => x.setAttribute('aria-current', 'true'));
+      const c = p.querySelector('.lang__code'), f = p.querySelector('.lang__flag'), b = p.querySelector('.lang__btn');
+      if (c) c.textContent = code.toUpperCase();
+      if (f) f.src = 'assets/images/flags/' + flagName + '.svg';
+      if (b) b.setAttribute('aria-label', 'Language: ' + label);
+    });
+    pickers.forEach(p => {
+      const btn = p.querySelector('.lang__btn');
+      btn.addEventListener('click', e => {
+        e.preventDefault();
+        if (p.classList.contains('lang--footer')) { const open = p.classList.toggle('is-open'); btn.setAttribute('aria-expanded', open); }
+      });
+      p.querySelectorAll('.lang__list a').forEach(a => a.addEventListener('click', e => {
+        e.preventDefault();
+        pick(a.dataset.lang, a.dataset.flag, a.textContent.trim());
+        p.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false');
+        a.blur(); btn.blur();
+      }));
+    });
+    document.addEventListener('click', e => pickers.forEach(p => { if (!p.contains(e.target)) { p.classList.remove('is-open'); const b = p.querySelector('.lang__btn'); if (b) b.setAttribute('aria-expanded', 'false'); } }));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') pickers.forEach(p => p.classList.remove('is-open')); });
   })();
 </script>
 

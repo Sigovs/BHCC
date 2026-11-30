@@ -91,7 +91,7 @@ sections = [
  ('Satisfied Customers', 'section padding top / bottom', '24 / 32', '24 / 24', 'Nov s6'),
  ('Satisfied Customers', 'credit → heading · heading → photos', '4 · 20', '4 · 16', 'Nov s6.1'),
  ('Reviews', 'section padding top / bottom', '24 / 32', '24 / 32', 'Nov s7.1'),
- ('Reviews', 'heading → reviews · reviews → logos', '20 · 78', '20 · 78', 'Dec s7.2 — to be made equal'),
+ ('Reviews', 'heading → reviews · reviews → logos', '40 · 40', '40 · 40', 'Dec s7.2 (equal)'),
  ('News', 'section padding · heading → subscribe → cards', '24 / 32 · 20 · 20', 'same', 'Nov s8.1'),
  ('Footer', 'padding · column heading → links · social icons', '40 / 24 · 8 · 12', '40 / 24 · 16 · 12', 'Nov s9'),
 ]
@@ -241,6 +241,7 @@ body {{ background: var(--dark); color: var(--cream); }}
       <li>Inside a group is always tighter than between groups.</li>
       <li>No text below 14px. No red text on dark.</li>
       <li>Photos keep their proportions; bands are not cropped to save height.</li>
+      <li>Logos: brand colours, one optical height (30px, wide marks up to 34px), never links. On dark, use the brand's dark-ground version or knock out the white.</li>
     </ul>
   </section>
 </main>
