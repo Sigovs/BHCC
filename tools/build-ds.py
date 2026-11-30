@@ -55,20 +55,20 @@ sw = '\n'.join(
     for n, t, hx, u in colors)
 
 type_rows = [
-    ('Hero', 'var(--font-display)', 'var(--fs-hero)', 400, '1.04', 'none', '28 → 84–91', 'Beverly Hills Car Club'),
-    ('Section heading · H2', 'var(--font-display)', 'var(--fs-h2)', 400, '1.04', 'none', '28 → 40', 'Featured Classics'),
-    ('Section heading, caps', 'var(--font-display)', 'var(--fs-h2)', 400, '1.04', 'none', '28 → 40', 'WE BUY CLASSIC CARS!'),
-    ('Section heading, sans', 'var(--font-sans)', 'clamp(1.3125rem, 1.05rem + .75vw, 1.875rem)', 500, '1.15', 'none', '21 → 30 (= H2 by x-height)', 'Real Sellers, Real Results, Great Service!'),
-    ('Sub-heading · H3', 'var(--font-display)', 'clamp(1.5rem, 1.05rem + 1.25vw, 2rem)', 400, '1.04', 'none', '24 → 32', 'Since 2009'),
-    ('Card title', 'var(--font-display)', '1.25rem', 400, '1.14', 'none', '20', '1962 Jaguar XKE Series I Roadster'),
-    ('Credit line', 'var(--font-sans)', '1rem', 600, '1.2', 'uppercase', '16 · caps · .14em', 'Satisfied Customers'),
-    ('Body large / on dark', 'var(--font-sans)', 'var(--fs-body-lg)', 400, '1.75', 'none', '17 → 20', 'From one classic car to an entire collection; Alex personally reviews every car offered.'),
-    ('Body', 'var(--font-sans)', 'var(--fs-body)', 400, '1.6', 'none', '16 → 17', 'Every car is personally handpicked by Alex Manos.'),
-    ('Body small / UI', 'var(--font-sans)', 'var(--fs-body-sm)', 400, '1.5', 'none', '14 → 15', 'Mon–Fri 8:30am–5:30pm · Sat 10am–4pm'),
-    ('Tag', 'var(--font-sans)', '.875rem', 400, '1.3', 'none', '14 — the floor', 'Stock #17753'),
+    ('Hero', 'var(--font-display)', 'var(--fs-hero)', 400, '1.04', 'none', 'Desktop 84px · Mobile 28px', 'Beverly Hills Car Club'),
+    ('Section heading · H2', 'var(--font-display)', 'var(--fs-h2)', 400, '1.04', 'none', 'Desktop 40px · Mobile 28px', 'Featured Classics'),
+    ('Section heading, caps', 'var(--font-display)', 'var(--fs-h2)', 400, '1.04', 'none', 'Desktop 40px · Mobile 28px', 'WE BUY CLASSIC CARS!'),
+    ('Section heading, sans', 'var(--font-sans)', 'clamp(1.3125rem, 1.05rem + .75vw, 1.875rem)', 500, '1.15', 'none', 'Desktop 30px · Mobile 21px', 'Real Sellers, Real Results, Great Service!'),
+    ('Sub-heading · H3', 'var(--font-display)', 'clamp(1.5rem, 1.05rem + 1.25vw, 2rem)', 400, '1.04', 'none', 'Desktop 32px · Mobile 24px', 'Since 2009'),
+    ('Card title', 'var(--font-display)', '1.25rem', 400, '1.14', 'none', 'Desktop 20px · Mobile 20px', '1962 Jaguar XKE Series I Roadster'),
+    ('Credit line', 'var(--font-sans)', '1rem', 600, '1.2', 'uppercase', 'Desktop 16px · Mobile 16px · caps', 'Satisfied Customers'),
+    ('Body large / on dark', 'var(--font-sans)', 'var(--fs-body-lg)', 400, '1.75', 'none', 'Desktop 20px · Mobile 17px', 'From one classic car to an entire collection; Alex personally reviews every car offered.'),
+    ('Body', 'var(--font-sans)', 'var(--fs-body)', 400, '1.6', 'none', 'Desktop 17px · Mobile 16px', 'Every car is personally handpicked by Alex Manos.'),
+    ('Body small / UI', 'var(--font-sans)', 'var(--fs-body-sm)', 400, '1.5', 'none', 'Desktop 15px · Mobile 14px', 'Mon–Fri 8:30am–5:30pm · Sat 10am–4pm'),
+    ('Tag', 'var(--font-sans)', '.875rem', 400, '1.3', 'none', 'Desktop 14px · Mobile 14px (smallest)', 'Stock #17753'),
 ]
 tr = '\n'.join(
-    f'<div class="ds-type"><div class="ds-type__meta"><b>{H.escape(r)}</b><code>{H.escape(sz)}</code></div>'
+    f'<div class="ds-type"><div class="ds-type__meta"><b>{H.escape(r)}</b>' + ''.join(f'<code>{H.escape(x.strip())}</code>' for x in sz.split('·')) + '</div>'
     f'<div class="ds-type__s" style="font-family:{f};font-size:{fs};font-weight:{w};line-height:{lh};'
     f'text-transform:{tt};{"letter-spacing:.14em;" if tt=="uppercase" else ""}">{H.escape(t)}</div></div>'
     for r, f, fs, w, lh, tt, sz, t in type_rows)
@@ -199,7 +199,7 @@ body {{ background: var(--dark); color: var(--cream); }}
     {sp}
     <span class="ds-label">Section by section (px)</span>
     <div class="ds-tablewrap"><table class="ds-table">
-      <thead><tr><th>Section</th><th>Between</th><th>Desktop</th><th>Phone</th></tr></thead>
+      <thead><tr><th>Section</th><th>Between</th><th>Desktop</th><th>Mobile</th></tr></thead>
       <tbody>{sec_rows}</tbody>
     </table></div>
   </section>
