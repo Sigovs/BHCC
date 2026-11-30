@@ -154,3 +154,66 @@ Checked against the build: all markers match what was done, except
   subscribe box probably belongs there (ours sits right of the heading).
 - Screenshots are ~1570–1790px wide: he reviews on **desktop**, not iPad. Questions 1–2 above
   (device / send screenshots) are answered; the tablet TODO is unrelated to his notes.
+
+---
+
+# DECEMBER ROUND (client list 11/30) — index15, DS v2
+
+## Typography — BODY TEXT ON DARK  ·  Alex, 2026-11-30
+- **Reference:** the text under "We buy classic cars!" (`.sell__sub`).
+- **Value:** Inter Tight 400, `var(--fs-body-lg)` (≈17 → 20px), `var(--cream)`, line-height 1.75.
+- **Applied:** Featured card descriptions (client Dec s2.1, Alex's reading: "text po stilju, razmeru,
+  cvetu takoj zhe"). Was 15px grey.
+- Note for Alex: the description now outweighs the car name (Cormorant 20px) — open.
+- Section headings: NOT unified yet; decide slide by slide (s5 caps, s6/s7 "as SATISFIED CUSTOMERS").
+
+## Components
+- **Red button (btn--sell) is the reference** for: header Email Alerts (s1.1, literal — no bell, 8px
+  radius, 17px/700, 20% red + red edge; 44px tall in the bar, compact 40px/15px at 1025–1279).
+- **Search card fill** = the Sell Your Car fill (s1.3), opaque equivalent `#452226` (20% #D31720 over
+  #212528) + 1.5px red edge — translucent showed the film's watermark through.
+- **Language picker** (s1.2): 20 languages, GTranslate SVG flags (EN = US flag, as live), alphabetical
+  by shown name (Latin A–Z, then other scripts), 2 columns read top-down, auto-translation note on top.
+  Same component goes to the footer (s9).
+- **Email alerts links** → `https://www.beverlyhillscarclub.com/newsletter.htm` (live page, 200).
+  `/email-alerts.htm` never existed.
+
+## TYPE SCALE — every size on the page (index15, desktop 1440 → phone 390)
+Rule: a size not in this table does not ship. Change a role here, never one element.
+
+| Role | Face | Size | Weight | Line-h | Used by |
+|---|---|---|---|---|---|
+| Hero title | Cormorant | --fs-hero 28 → 84 | 400 | 1.04 | Beverly Hills Car Club |
+| Section heading (H2) | Cormorant | --fs-h2 28 → 40 | 400 | 1.04 | Featured Classics, WE BUY CLASSIC CARS! (caps, Dec s5.2), Real Sellers…, News & Events (was 52) |
+| **Sub-heading (H3)** | Cormorant | **--fs-h3-serif 24 → 32** | 400 | 1.04 | Since 2009, Delivered worldwide, founder quote (was 36), Subscribe to our E-Mail Alerts (was 26) |
+| Card title | Cormorant | ≈20 | 400 | 1.14 | Featured car names |
+| **Credit line** (caps label) | Inter Tight caps .14em | **--fs-credit 16** (was 18, Dec s4.1) | 600 | 1.2 | ALEX MANOS, FOUNDER · SATISFIED CUSTOMERS · WHAT OUR CUSTOMERS ARE SAYING |
+| Body large / on dark | Inter Tight | --fs-body-lg 17 → 20 | 400 | 1.75 | sell text, Featured card descriptions (Dec s2.1), founder paragraph |
+| Body | Inter Tight | --fs-body 16 → 17 | 400 | 1.6 | general |
+| Body small / UI | Inter Tight | --fs-body-sm 14 → 15 | 400–600 | 1.5 | nav, proof text, footer links, reviews meta |
+| Button | Inter Tight | 17 (15 in compact header) | 700 | 1 | btn--sell, Browse Inventory |
+| Tag / overlay | Inter Tight | 14 | 400 | 1.3 | Stock # on the photo (Dec s2.2) |
+| Functional floor | — | **14** | — | — | nothing smaller |
+
+## Founder section (Dec s4.1)
+- "Merged together and centered": photo + copy as one block in a 1200px frame, columns 1.25fr / 1fr,
+  40px gutter, copy vertically centred on the photo (photo min 360px). Phone unchanged (stacked).
+- Copy: quote "…for the Beverly Hills Car Club since 2009."; paragraph "…purchased in the year 2000…;
+  every car is personally handpicked by Alex Manos."
+
+## Sell band (Dec s5)
+- "SELL YOUR CLASSIC CAR" credit removed. Heading "WE BUY CLASSIC CARS!" in caps at the section-heading size
+  (40px; was the only 56px heading). Copy: "From one classic car to an entire collection; Alex personally
+  reviews every car offered. We buy cars nationwide in any condition." + separate line "Please call Alex Manos."
+
+## Serif sizes — four steps only (Alex, 2026-11-30)
+Hero 84–91 · Section heading 40 · Sub-heading 32 · Card title 20. Nothing else in Cormorant.
+Slide 6 ("Real Sellers in the SATISFIED CUSTOMERS style") answered by consistency of the system, not by
+restyling the heading as a label — tried, reverted by Alex. Explain in the client notes.
+
+## Section heading in sans (Dec s6.1) — size by x-height
+- "Real Sellers, Real Results, Great Service!" in Inter Tight (client: "same font style as SATISFIED
+  CUSTOMERS"; Alex's reading: typeface only). Exception to "H2 = serif" — revisit if he asks again.
+- Sized to MATCH the serif H2 optically, not in px: Inter Tight x-height ≈ .53em vs Cormorant ≈ .40em,
+  so sans `clamp(21px … 30px)` sits level with serif 40px. Measured x-height equal at 390/880/1280/1440
+  (11/13/15/15px both). Rule: any sans heading beside serif headings is sized by x-height.
