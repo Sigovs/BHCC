@@ -1,0 +1,24 @@
+# BHCC — Beverly Hills Car Club homepage
+
+Preview builds `indexNN.html`, one per client revision round, served by GitHub Pages from `main`.
+The current round is **index16** (round 16, Dec 2026). The design system `design-system-v2.html` is
+generated from the current index by `python tools/build-ds.py`. Re-run it after every change to the index.
+
+## Feedback log
+
+- **Typeface (decided Dec 9):** DIN 2014 everywhere, from Adobe Fonts project `myp1kbv`, under Alex's
+  licence. Bold for buttons, Demi for headings, labels and card titles, Regular for text.
+  No font files in the repo.
+- **Type scale:** six whole-pixel steps per tier. Desktop 76/34/26/20/16/14, Tablet 56/30/22/18/16/14,
+  Mobile 42/24/20/18/16/14. No new sizes and no fluid in-between values.
+- **Caps headings** ("ALEX MANOS, FOUNDER", "SATISFIED CUSTOMERS"): the client reads them as the heading
+  of their block, so they are the largest line of that block.
+- **Maroon:** buttons on flat grounds are solid #452226, the colour Sell Your Car has on graphite.
+  Sell Your Car itself stays a 20% red tint.
+- **Client docs:** implement them literally. List every deviation and its reason. Never create
+  duplicates to stay literal.
+- **Ambiguous ask:** measure the previous index first. That is what the client was looking at when
+  writing.
+- **Logos and badges:** never cropped. Keep at least 14–16px of air to neighbours.
+- **Client messages:** firm, without asking for approval. Links go at the end when the client has to
+  read the body first.

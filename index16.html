@@ -2489,6 +2489,55 @@
   .page .breaker__cap .proof__k { font-size: var(--t-h3); }
   .page .founder-sec .founder__quote { font-size: var(--s-s); }   /* below ALEX MANOS (M), as s4.1 asks */
   .hdr .hdr__alerts, .footer__form label { font-size: var(--s-base); }   /* were 17px / 16.96px (1.06rem) */
+  /* the news title reserves two lines so the excerpts line up across a row of cards; one card per row
+     on a phone has nothing to line up with, and a one-line title left an empty line under it */
+  @media (max-width: 560px) { .page .npost:not(.npost--promo) .npost__title { min-height: 0; } }
+
+  /* MOBILE HERO on a real phone (Alex's iPhone/Chrome: ~390x660 visible, not the 844 we tested).
+     The gap under the hero: buttons -> "Find your dream car" was 26 + 26 = 52; now 16 + 16 = 32,
+     the same step as search -> Featured Classics. Desktop untouched (Alex: "деск не трогай"). */
+  @media (max-width: 760px) {
+    .page .hero__inner { padding-bottom: 16px; }
+    .page .searchbar { padding-top: 16px; }
+  }
+  /* VIDEO ON PHONES too (Alex, Dec 10). The still under it is now the mobile cut's first frame, so the
+     handover is the same picture starting to move (as on desktop), not a different car. */
+  @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+    .hero__bgvideo { display: block; object-position: 50% 50%; }
+    .js .hero__bgvideo { opacity: 0; transition: opacity 700ms var(--ease); }
+    .js .hero__bgvideo.is-live { opacity: 1; }
+  }
+  @media (max-width: 760px) { .page .hero__media img { object-position: 50% 50%; } }
+
+  /* WE BUY — the button never got the mouse (Alex: "кнопка без hover"), and the phone / e-mail links
+     never got a click: .sell .shell had z-index 2, which made it a stacking context BELOW the full-cover
+     link (.sell__cover, z-index 4), so the z-index 5 on the actions inside it counted for nothing and
+     every click in the band went to /sell-your-car.htm (index15 too). With the shell no longer a
+     stacking context, the actions and the contact line rise above the cover; the rest of the text
+     stays inside the band's hit area, as intended. */
+  .page .sell .shell { z-index: auto; }
+  /* MOBILE MENU (Alex: "при drop down закрывай весь экран, кнопку почини").
+     - It covered only its own height (to 623 of 664px) with the page showing under it: when open, the
+       header itself becomes a full-screen graphite sheet that scrolls on its own, and the page behind
+       stops scrolling.
+     - The phone button read white on cream: ".hdr:not(.is-scrolled) .hdr__phone" (white text, for the
+       transparent header over the hero) outranked the cream pill's ink. It is now the house action button
+       — solid maroon, red edge, white text, full width — like Sell Your Car on the phone. */
+  .hdr.is-open { position: fixed; top: 0; left: 0; right: 0; height: 100dvh; overflow-y: auto; overscroll-behavior: contain; background: var(--dark); }
+  html:has(.hdr.is-open) { overflow: hidden; }
+  .hdr.is-open { display: flex; flex-direction: column; }
+  .hdr.is-open .hdr__mobile { flex: 1 0 auto; }          /* the drawer runs to the bottom: no seam under it */
+  html:has(.hdr.is-open) .chat { display: none; }        /* the chat bubble sat on top of the open menu */
+  .hdr.is-open .hdr__mobile .hdr__phone { display: flex; width: 100%; height: 48px; margin: var(--sp-3) 0 0; padding: 0 var(--sp-3);
+    border-radius: 8px; background: var(--sell-maroon); border: 1.5px solid var(--accent-red); color: #fff; font-weight: 700; }
+  .hdr.is-open .hdr__mobile .hdr__phone svg { color: #fff; }
+  .hdr.is-open .hdr__mobile .hdr__phone:hover { background: var(--accent-red); color: #fff; }
+
+  /* and the whole band IS the Sell Your Car link, so while the pointer is on it (the room lit), the
+     button shows it — as the promo card's button does */
+  @media (hover: hover) and (pointer: fine) {
+    .page .sell:hover .sell__actions .btn--sell { background: var(--accent-red); border-color: var(--accent-red); color: #fff; }
+  }
   .page .buyers h2.buyers__title { font-size: var(--t-lead); }
   .page .section--featured .card__title, .page .npost__title, .page .npost--promo .npost__title { font-size: var(--t-card); }
   .page .review blockquote { font-size: var(--t-quote); }
@@ -2710,7 +2759,7 @@
   <div class="hero__frame">
     <div class="hero__media">
       <picture>
-        <source media="(max-width: 760px)" srcset="assets/images/hero/hero-mobile.png">
+        <source media="(max-width: 760px)" srcset="assets/images/hero/hero-mobile-film.jpg">
         <!-- Desktop still is the film's OWN opening frame (bhcc-film.mp4 @ 24s, where the script
              starts playback), not a different photograph. It used to be hero-drive.jpg: a red
              300SL on an overcast canyon road, while the video opens on a black 190SL on the 6th
@@ -2723,7 +2772,12 @@
       </picture>
       <!-- autoplay background video replaces the still (client p5 / brief §02). Real ambient footage from BHCC drops in here; bhcc-film.mp4 is a placeholder. -->
       <video class="hero__bgvideo" autoplay muted loop playsinline preload="auto" poster="assets/images/hero-film-frame.jpg" aria-hidden="true">
-        <source src="assets/video/bhcc-film.mp4" type="video/mp4">
+        <!-- round 16 (Alex: video on mobile too, "vertical, just crop the sides"): phones get their own
+             cut — the same 24-118s driving window, cropped to 364x608 per shot so the subject of each
+             shot stays in frame, 3.6 MB instead of 18. Desktop source first: a browser that ignores
+             the media attribute falls back to it. -->
+        <source src="assets/video/bhcc-film.mp4" type="video/mp4" media="(min-width: 761px)">
+        <source src="assets/video/bhcc-film-mobile.mp4" type="video/mp4" media="(max-width: 760px)">
       </video>
     </div>
 
@@ -2747,9 +2801,11 @@
   var v = document.querySelector('.hero__bgvideo');
   if (!v) return;
   var START = 24, END = 118;
-  v.addEventListener('loadedmetadata', function () { try { v.currentTime = START; } catch (e) {} });
-  v.addEventListener('timeupdate', function () { if (v.currentTime > END) { try { v.currentTime = START; } catch (e) {} } });
+  var cut = function () { return /bhcc-film-mobile/.test(v.currentSrc || ''); };   /* the phone cut is pre-trimmed */
+  v.addEventListener('loadedmetadata', function () { if (cut()) return; try { v.currentTime = START; } catch (e) {} });
+  v.addEventListener('timeupdate', function () { if (cut()) return; if (v.currentTime > END) { try { v.currentTime = START; } catch (e) {} } });
   v.addEventListener('playing', function () { v.classList.add('is-live'); }, { once: true });
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.preload = 'none'; try { v.pause(); } catch (e) {} return; }   /* hidden there; don't load it */
   var p = v.play && v.play();
   if (p && p.catch) p.catch(function () {});
 })();

@@ -1828,6 +1828,39 @@
   .page .breaker__cap .proof__k { font-size: var(--t-h3); }
   .page .founder-sec .founder__quote { font-size: var(--s-s); }   
   .hdr .hdr__alerts, .footer__form label { font-size: var(--s-base); }   
+  
+  @media (max-width: 560px) { .page .npost:not(.npost--promo) .npost__title { min-height: 0; } }
+
+  
+  @media (max-width: 760px) {
+    .page .hero__inner { padding-bottom: 16px; }
+    .page .searchbar { padding-top: 16px; }
+  }
+  
+  @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+    .hero__bgvideo { display: block; object-position: 50% 50%; }
+    .js .hero__bgvideo { opacity: 0; transition: opacity 700ms var(--ease); }
+    .js .hero__bgvideo.is-live { opacity: 1; }
+  }
+  @media (max-width: 760px) { .page .hero__media img { object-position: 50% 50%; } }
+
+  
+  .page .sell .shell { z-index: auto; }
+  
+  .hdr.is-open { position: fixed; top: 0; left: 0; right: 0; height: 100dvh; overflow-y: auto; overscroll-behavior: contain; background: var(--dark); }
+  html:has(.hdr.is-open) { overflow: hidden; }
+  .hdr.is-open { display: flex; flex-direction: column; }
+  .hdr.is-open .hdr__mobile { flex: 1 0 auto; }          
+  html:has(.hdr.is-open) .chat { display: none; }        
+  .hdr.is-open .hdr__mobile .hdr__phone { display: flex; width: 100%; height: 48px; margin: var(--sp-3) 0 0; padding: 0 var(--sp-3);
+    border-radius: 8px; background: var(--sell-maroon); border: 1.5px solid var(--accent-red); color: #fff; font-weight: 700; }
+  .hdr.is-open .hdr__mobile .hdr__phone svg { color: #fff; }
+  .hdr.is-open .hdr__mobile .hdr__phone:hover { background: var(--accent-red); color: #fff; }
+
+  
+  @media (hover: hover) and (pointer: fine) {
+    .page .sell:hover .sell__actions .btn--sell { background: var(--accent-red); border-color: var(--accent-red); color: #fff; }
+  }
   .page .buyers h2.buyers__title { font-size: var(--t-lead); }
   .page .section--featured .card__title, .page .npost__title, .page .npost--promo .npost__title { font-size: var(--t-card); }
   .page .review blockquote { font-size: var(--t-quote); }
