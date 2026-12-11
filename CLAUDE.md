@@ -27,3 +27,6 @@ generated from the current index by `python tools/build-ds.py`. Re-run it after 
   `max-width: 760px`.
 - **Mobile hero:** plays `assets/video/bhcc-film-mobile.mp4`, a vertical cut of the 24–118s window cropped per
   shot. The still under it is that file's first frame. The menu, when open, covers the full screen.
+- **Mobile menu:** one graphite surface edge to edge (the bar's scrim off while open), cross left,
+  logo centre, phone right. Never put `display: flex` on `.hdr`: it shrinks the bar and pulls the
+  icons to the centre. After touching the header, compare a screenshot with the previous index.
