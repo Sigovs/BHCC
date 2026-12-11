@@ -2454,17 +2454,23 @@
      Tablet H3 22 (not 24): at 768 "Delivered worldwide" broke onto two lines in its third of the band.
      Tablet card 16 (not 18): at 1024 the cards run three across and "…Series I Roadster" truncated.
      ========================================================================================== */
+  /* SIX SIZES (Alex, Dec 10: "как много размеров разных … 18, 17, 16, 15, 14"). The 13-step scale
+     above is collapsed to six steps with real jumps between them; inside a step, weight and colour do
+     the work (Bold buttons · Demi headings/labels · Regular text).
+                   XL     L     M     S   Base  Caption
+       Desktop     76    34    26    20    16    14
+       Tablet      56    30    22    18    16    14
+       Mobile      42    24    20    18    16    14
+     The role names below now just point at a step. */
+  :root { --s-xl: 76px; --s-l: 34px; --s-m: 26px; --s-s: 20px; --s-base: 16px; --s-cap: 14px; }
+  @media (max-width: 1024px) { :root { --s-xl: 56px; --s-l: 30px; --s-m: 22px; --s-s: 18px; } }
+  @media (max-width: 760px)  { :root { --s-xl: 42px; --s-l: 24px; --s-m: 20px; --s-s: 18px; } }
   :root {
-    --t-hero: 76px; --t-h2: 34px; --t-caps: 30px; --t-hsub: 28px; --t-h3: 26px; --t-intro: 24px;
-    --t-lead: 22px; --t-body-lg: 20px; --t-card: 18px; --t-quote: 18px; --t-body: 17px; --t-ui: 15px; --t-cap: 14px;
-  }
-  @media (max-width: 1024px) {
-    :root { --t-hero: 56px; --t-h2: 30px; --t-caps: 26px; --t-hsub: 24px; --t-h3: 22px; --t-intro: 22px;
-      --t-lead: 20px; --t-body-lg: 18px; --t-card: 16px; --t-quote: 17px; --t-body: 16px; --t-ui: 15px; }
-  }
-  @media (max-width: 760px) {
-    :root { --t-hero: 42px; --t-h2: 24px; --t-caps: 22px; --t-hsub: 20px; --t-h3: 20px; --t-intro: 18px;
-      --t-lead: 18px; --t-body-lg: 17px; --t-card: 16px; --t-quote: 16px; --t-body: 16px; --t-ui: 14px; }
+    --t-hero: var(--s-xl); --t-h2: var(--s-l);
+    --t-caps: var(--s-m); --t-hsub: var(--s-m); --t-h3: var(--s-m); --t-intro: var(--s-m);
+    --t-lead: var(--s-s); --t-body-lg: var(--s-s);
+    --t-card: var(--s-base); --t-quote: var(--s-base); --t-body: var(--s-base); --t-ui: var(--s-base);
+    --t-cap: var(--s-cap);
   }
   /* the shared tokens, pinned to the tiers, so everything that reads them lands on an integer */
   :root {
@@ -2480,7 +2486,9 @@
   .page .searchbar__intro { font-size: var(--t-intro); }
   .page .lede h2, .page #feat-h, .page .news h2.news__title, .page .sell h2#sell-h { font-size: var(--t-h2); }
   .page .founder-sec .founder__body span.eyebrow, .page .buyers .buyers__head span.eyebrow { font-size: var(--t-caps); }
-  .page .breaker__cap .proof__k, .page .founder-sec .founder__quote { font-size: var(--t-h3); }
+  .page .breaker__cap .proof__k { font-size: var(--t-h3); }
+  .page .founder-sec .founder__quote { font-size: var(--s-s); }   /* below ALEX MANOS (M), as s4.1 asks */
+  .hdr .hdr__alerts, .footer__form label { font-size: var(--s-base); }   /* were 17px / 16.96px (1.06rem) */
   .page .buyers h2.buyers__title { font-size: var(--t-lead); }
   .page .section--featured .card__title, .page .npost__title, .page .npost--promo .npost__title { font-size: var(--t-card); }
   .page .review blockquote { font-size: var(--t-quote); }
@@ -3565,30 +3573,37 @@
      so someone returning to the hero is never met with an unlabelled video. Never runs under
      reduced motion. */
   /* 5000ms and 800ms are the client's own numbers (Sep 1 spec: 3500ms; round 16, Dec 9: "display for
-     5 seconds before it dissipates", desktop and mobile alike), not a judgement call. */
+     5 seconds before it dissipates", desktop and mobile alike), not a judgement call. 5000ms of the
+     text fully on screen — the clock starts when the entrance has finished. */
   (function () {
     const hero = document.querySelector('.hero');
     if (!hero) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const sub = hero.querySelector('.hero__sub');
-    /* retire the entrance animation the moment it ends, so the fade below has a clean base.
-       The timeout is a fallback: last delay .52s + .85s duration = 1.37s. */
-    if (sub) {
-      const settle = () => hero.classList.add('is-settled');
-      sub.addEventListener('animationend', settle, { once: true });
-      setTimeout(settle, 1600);
-    }
-    const start = () => setTimeout(() => hero.classList.add('is-receded'), 5000);
+    /* The 5 seconds are counted FROM THE MOMENT THE TEXT IS FULLY IN (Alex, Dec 10: "считать от
+       момента, как он появился"), not from page load: the entrance takes ~1.4s, and counted from
+       load the words stood complete for only ~3.6s. So the clock starts when the entrance ends —
+       the subline's animationend, the last line in (delay .52s + .85s), with a 1.6s fallback. */
+    let armed = false;
+    const start = () => { if (armed) return; armed = true; setTimeout(() => hero.classList.add('is-receded'), 5000); };
     /* If the page opens in a background tab the timer would burn down unwatched and the visitor
        would arrive at a hero that never had a title. Start the clock the first time it is seen. */
-    if (document.hidden) {
+    const arm = () => {
+      if (!document.hidden) { start(); return; }
       document.addEventListener('visibilitychange', function once() {
         if (document.hidden) return;
         document.removeEventListener('visibilitychange', once);
         start();
       });
+    };
+    /* retire the entrance animation the moment it ends, so the fade has a clean base, and arm the clock */
+    let settled = false;
+    const settle = () => { if (settled) return; settled = true; hero.classList.add('is-settled'); arm(); };
+    if (sub) {
+      sub.addEventListener('animationend', settle, { once: true });
+      setTimeout(settle, 1600);
     } else {
-      start();
+      settle();
     }
   })();
 

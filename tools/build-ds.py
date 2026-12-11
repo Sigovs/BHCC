@@ -55,24 +55,13 @@ sw = '\n'.join(
     for n, t, hx, u in colors)
 
 type_rows = [
-    # role, weight, size var, line-height, transform, sizes (Desktop · Tablet · Mobile), sample
-    ('Hero', 600, 'var(--t-hero)', '1.04', 'none', 'Desktop 76px · Tablet 56px · Mobile 42px · Demi', 'Beverly Hills Car Club'),
-    ('Section heading · H2', 600, 'var(--t-h2)', '1.04', 'none', 'Desktop 34px · Tablet 30px · Mobile 24px · Demi', 'Featured Classics'),
-    ('Section heading, caps', 600, 'var(--t-h2)', '1.04', 'none', 'Desktop 34px · Tablet 30px · Mobile 24px · Demi', 'WE BUY CLASSIC CARS!'),
-    ('Caps heading', 600, 'var(--t-caps)', '1.15', 'uppercase', 'Desktop 30px · Tablet 26px · Mobile 22px · Demi · caps', 'Alex Manos, Founder'),
-    ('Hero subline', 400, 'var(--t-hsub)', '1.45', 'none', 'Desktop 28px · Tablet 24px · Mobile 20px · Regular', "The world's largest dealer of classic cars"),
-    ('Sub-heading · H3', 600, 'var(--t-h3)', '1.15', 'none', 'Desktop 26px · Tablet 22px · Mobile 20px · Demi', 'Since 2009'),
-    ('Quote', 400, 'var(--t-h3)', '1.3', 'none', 'Desktop 26px · Tablet 22px · Mobile 20px · Regular', '“I’ve been buying and selling the world’s finest classic cars.”'),
-    ('Search intro', 600, 'var(--t-intro)', '1.15', 'none', 'Desktop 24px · Tablet 22px · Mobile 18px · Demi', 'Find your dream car, today!'),
-    ('Lead', 400, 'var(--t-lead)', '1.3', 'none', 'Desktop 22px · Tablet 20px · Mobile 18px · Regular', 'Real Sellers, Real Results, Great Service!'),
-    ('Body large', 400, 'var(--t-body-lg)', '1.75', 'none', 'Desktop 20px · Tablet 18px · Mobile 17px · Regular', 'From one classic car to an entire collection; Alex personally reviews every car offered.'),
-    ('Card title', 600, 'var(--t-card)', '1.3', 'none', 'Desktop 18px · Tablet 16px · Mobile 16px · Demi', '1962 Jaguar XKE Series I Roadster'),
-    ('Review', 400, 'var(--t-quote)', '1.5', 'none', 'Desktop 18px · Tablet 17px · Mobile 16px · Regular', '“Alex is true to his word, fast and smooth.”'),
-    ('Body / price', 400, 'var(--t-body)', '1.6', 'none', 'Desktop 17px · Tablet 16px · Mobile 16px · Regular', 'Every car is personally handpicked by Alex Manos.'),
-    ('Button', 700, 'var(--t-body)', '1.2', 'none', 'Desktop 17px · Tablet 16px · Mobile 16px · Bold', 'Sell Your Car'),
-    ('Label, caps', 600, '16px', '1.2', 'uppercase', 'Desktop 16px · Tablet 16px · Mobile 16px · Demi · caps', 'What our customers are saying'),
-    ('Small / UI', 400, 'var(--t-ui)', '1.5', 'none', 'Desktop 15px · Tablet 15px · Mobile 14px · Regular', 'Mon–Fri 8:30am–5:30pm · Sat 10am–4pm'),
-    ('Caption', 400, '14px', '1.3', 'none', 'Desktop 14px · Tablet 14px · Mobile 14px · smallest', 'Stock #17753'),
+    # step, weight, size var, line-height, transform, sizes (Desktop · Tablet · Mobile · what sits on it), sample
+    ('XL', 600, 'var(--s-xl)', '1.04', 'none', 'Desktop 76px · Tablet 56px · Mobile 42px · Hero title', 'Beverly Hills Car Club'),
+    ('L', 600, 'var(--s-l)', '1.04', 'none', 'Desktop 34px · Tablet 30px · Mobile 24px · Section headings', 'Featured Classics'),
+    ('M', 600, 'var(--s-m)', '1.15', 'none', 'Desktop 26px · Tablet 22px · Mobile 20px · Caps headings, Since 2009, by Alex Manos, hero subline, Find your dream car', 'ALEX MANOS, FOUNDER · Since 2009'),
+    ('S', 400, 'var(--s-s)', '1.5', 'none', 'Desktop 20px · Tablet 18px · Mobile 18px · Quote, paragraphs, Real Sellers line, contact line', 'From one classic car to an entire collection; Alex personally reviews every car offered.'),
+    ('Base', 400, 'var(--s-base)', '1.6', 'none', 'Desktop 16px · Tablet 16px · Mobile 16px · Card titles (Demi), reviews, buttons (Bold), prices, menu, links, footer', 'Every car is personally handpicked by Alex Manos.'),
+    ('Caption', 400, 'var(--s-cap)', '1.4', 'none', 'Desktop 14px · Tablet 14px · Mobile 14px · Stock number, review credits, small notes', 'Stock #17753'),
 ]
 tr = '\n'.join(
     f'<div class="ds-type"><div class="ds-type__meta"><b>{H.escape(r)}</b>' + ''.join(f'<code>{H.escape(x.strip())}</code>' for x in sz.split('·')) + '</div>'
@@ -166,9 +155,16 @@ body {{ background: var(--dark); color: var(--cream); }}
 .ds-lang .lang__menu a {{ color: var(--ink-soft-on-dark) !important; }}
 .ds-lang .lang__menu a[aria-current="true"] {{ color: #fff !important; }}
 .ds-row .hero__ctas {{ margin: 0; display: inline-flex; }}
-.ds-how ol {{ margin: 0; padding-left: 22px; max-width: 82ch; }}
-.ds-how li {{ margin-bottom: 14px; color: var(--cream); font-size: var(--fs-body); line-height: 1.65; }}
-.ds-how li b {{ color: #fff; }}
+/* "How this works" is the one part the client must read: set as an alert — solid brand red, white text
+   at the S step (20/18/18), generous inner padding so no line touches the panel's edge.
+   White on #D31720 measures 5.3:1. */
+.ds-sec.ds-how {{ margin-top: 48px; background: var(--accent-red); border-radius: 14px; padding: clamp(28px, 4vw, 48px); }}
+.ds-how > h2 {{ color: #fff !important; font-size: var(--s-m) !important; letter-spacing: .06em !important; border-bottom-color: rgba(255,255,255,.4) !important; padding-bottom: 16px !important; margin-bottom: 28px !important; }}
+.ds-how ol {{ margin: 0; padding-left: 28px; max-width: 70ch; }}
+.ds-how li {{ margin-bottom: 20px; color: #fff; font-size: var(--s-s); line-height: 1.55; }}
+.ds-how li:last-child {{ margin-bottom: 0; }}
+.ds-how li::marker {{ font-weight: 700; }}
+.ds-how li b {{ color: #fff; font-weight: 700; }}
 .ds-rules li {{ margin: 0 0 10px 18px; list-style: disc; color: var(--cream); font-size: var(--fs-body); line-height: 1.6; }}
 @media (max-width: 760px) {{ .ds-type {{ grid-template-columns: 1fr; gap: 8px; }} .ds-sp {{ grid-template-columns: 80px 50px 1fr; }} }}
 </style>
@@ -181,7 +177,7 @@ body {{ background: var(--dark); color: var(--cream); }}
   </header>
 
   <section class="ds-sec ds-how">
-    <h2>How this works</h2>
+    <h2>Read this first — how this works</h2>
     <ol>
       <li><b>Everything on the page has a role.</b> "Featured Classics", "WE BUY CLASSIC CARS!" and "News &amp; Events" are all a <i>section heading</i>. "SATISFIED CUSTOMERS" and "ALEX MANOS, FOUNDER" are both a <i>caps heading</i> — the largest line of their block. Each role has one font, one weight, one size per screen and one colour, listed below.</li>
       <li><b>A change is made to the role, not to one element.</b> If a section heading should be bigger, every section heading gets bigger. That is what keeps the page consistent: the same kind of text always looks the same.</li>
@@ -193,7 +189,7 @@ body {{ background: var(--dark); color: var(--cream); }}
 
   <section class="ds-sec">
     <h2>Typography</h2>
-    <p class="ds-note">One typeface for the whole site: DIN 2014 (licensed, Adobe Fonts). Three weights, each with one job: Bold for buttons, Demi for headings and labels, Regular for everything you read. Every size is a whole pixel on three tiers — Desktop (1025px and up), Tablet (761–1024px), Mobile (760px and down) — with nothing in between. Nothing below 14px.</p>
+    <p class="ds-note">One typeface for the whole site: DIN 2014 (licensed, Adobe Fonts). Six sizes, no others — each a whole pixel on Desktop (1025px and up), Tablet (761–1024px) and Mobile (760px and down). Inside a size, weight does the work: Bold for buttons, Demi for headings, labels and card titles, Regular for everything you read. Nothing below 14px.</p>
     {tr}
   </section>
 
@@ -263,7 +259,7 @@ body {{ background: var(--dark); color: var(--cream); }}
     <ul class="ds-rules">
       <li>Change a role, never one element. A heading that needs to be bigger means every heading of that role gets bigger.</li>
       <li>A caps heading sits 16px above the line under it; a heading sits 12px above its text.</li>
-      <li>One typeface, DIN 2014: Bold for buttons, Demi for headings and labels, Regular for text. Sizes are whole pixels.</li>
+      <li>One typeface, DIN 2014, six sizes. A new piece of text takes one of the six; it never gets a size of its own.</li>
       <li>Inside a group is always tighter than between groups.</li>
       <li>No text below 14px. No red text on dark.</li>
       <li>Photos keep their proportions; bands are not cropped to save height.</li>

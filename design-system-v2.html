@@ -1800,17 +1800,16 @@
   }
 
   
+  
+  :root { --s-xl: 76px; --s-l: 34px; --s-m: 26px; --s-s: 20px; --s-base: 16px; --s-cap: 14px; }
+  @media (max-width: 1024px) { :root { --s-xl: 56px; --s-l: 30px; --s-m: 22px; --s-s: 18px; } }
+  @media (max-width: 760px)  { :root { --s-xl: 42px; --s-l: 24px; --s-m: 20px; --s-s: 18px; } }
   :root {
-    --t-hero: 76px; --t-h2: 34px; --t-caps: 30px; --t-hsub: 28px; --t-h3: 26px; --t-intro: 24px;
-    --t-lead: 22px; --t-body-lg: 20px; --t-card: 18px; --t-quote: 18px; --t-body: 17px; --t-ui: 15px; --t-cap: 14px;
-  }
-  @media (max-width: 1024px) {
-    :root { --t-hero: 56px; --t-h2: 30px; --t-caps: 26px; --t-hsub: 24px; --t-h3: 22px; --t-intro: 22px;
-      --t-lead: 20px; --t-body-lg: 18px; --t-card: 16px; --t-quote: 17px; --t-body: 16px; --t-ui: 15px; }
-  }
-  @media (max-width: 760px) {
-    :root { --t-hero: 42px; --t-h2: 24px; --t-caps: 22px; --t-hsub: 20px; --t-h3: 20px; --t-intro: 18px;
-      --t-lead: 18px; --t-body-lg: 17px; --t-card: 16px; --t-quote: 16px; --t-body: 16px; --t-ui: 14px; }
+    --t-hero: var(--s-xl); --t-h2: var(--s-l);
+    --t-caps: var(--s-m); --t-hsub: var(--s-m); --t-h3: var(--s-m); --t-intro: var(--s-m);
+    --t-lead: var(--s-s); --t-body-lg: var(--s-s);
+    --t-card: var(--s-base); --t-quote: var(--s-base); --t-body: var(--s-base); --t-ui: var(--s-base);
+    --t-cap: var(--s-cap);
   }
   
   :root {
@@ -1826,7 +1825,9 @@
   .page .searchbar__intro { font-size: var(--t-intro); }
   .page .lede h2, .page #feat-h, .page .news h2.news__title, .page .sell h2#sell-h { font-size: var(--t-h2); }
   .page .founder-sec .founder__body span.eyebrow, .page .buyers .buyers__head span.eyebrow { font-size: var(--t-caps); }
-  .page .breaker__cap .proof__k, .page .founder-sec .founder__quote { font-size: var(--t-h3); }
+  .page .breaker__cap .proof__k { font-size: var(--t-h3); }
+  .page .founder-sec .founder__quote { font-size: var(--s-s); }   
+  .hdr .hdr__alerts, .footer__form label { font-size: var(--s-base); }   
   .page .buyers h2.buyers__title { font-size: var(--t-lead); }
   .page .section--featured .card__title, .page .npost__title, .page .npost--promo .npost__title { font-size: var(--t-card); }
   .page .review blockquote { font-size: var(--t-quote); }
@@ -1889,9 +1890,16 @@ body { background: var(--dark); color: var(--cream); }
 .ds-lang .lang__menu a { color: var(--ink-soft-on-dark) !important; }
 .ds-lang .lang__menu a[aria-current="true"] { color: #fff !important; }
 .ds-row .hero__ctas { margin: 0; display: inline-flex; }
-.ds-how ol { margin: 0; padding-left: 22px; max-width: 82ch; }
-.ds-how li { margin-bottom: 14px; color: var(--cream); font-size: var(--fs-body); line-height: 1.65; }
-.ds-how li b { color: #fff; }
+/* "How this works" is the one part the client must read: set as an alert — solid brand red, white text
+   at the S step (20/18/18), generous inner padding so no line touches the panel's edge.
+   White on #D31720 measures 5.3:1. */
+.ds-sec.ds-how { margin-top: 48px; background: var(--accent-red); border-radius: 14px; padding: clamp(28px, 4vw, 48px); }
+.ds-how > h2 { color: #fff !important; font-size: var(--s-m) !important; letter-spacing: .06em !important; border-bottom-color: rgba(255,255,255,.4) !important; padding-bottom: 16px !important; margin-bottom: 28px !important; }
+.ds-how ol { margin: 0; padding-left: 28px; max-width: 70ch; }
+.ds-how li { margin-bottom: 20px; color: #fff; font-size: var(--s-s); line-height: 1.55; }
+.ds-how li:last-child { margin-bottom: 0; }
+.ds-how li::marker { font-weight: 700; }
+.ds-how li b { color: #fff; font-weight: 700; }
 .ds-rules li { margin: 0 0 10px 18px; list-style: disc; color: var(--cream); font-size: var(--fs-body); line-height: 1.6; }
 @media (max-width: 760px) { .ds-type { grid-template-columns: 1fr; gap: 8px; } .ds-sp { grid-template-columns: 80px 50px 1fr; } }
 </style>
@@ -1904,7 +1912,7 @@ body { background: var(--dark); color: var(--cream); }
   </header>
 
   <section class="ds-sec ds-how">
-    <h2>How this works</h2>
+    <h2>Read this first — how this works</h2>
     <ol>
       <li><b>Everything on the page has a role.</b> "Featured Classics", "WE BUY CLASSIC CARS!" and "News &amp; Events" are all a <i>section heading</i>. "SATISFIED CUSTOMERS" and "ALEX MANOS, FOUNDER" are both a <i>caps heading</i> — the largest line of their block. Each role has one font, one weight, one size per screen and one colour, listed below.</li>
       <li><b>A change is made to the role, not to one element.</b> If a section heading should be bigger, every section heading gets bigger. That is what keeps the page consistent: the same kind of text always looks the same.</li>
@@ -1916,24 +1924,13 @@ body { background: var(--dark); color: var(--cream); }
 
   <section class="ds-sec">
     <h2>Typography</h2>
-    <p class="ds-note">One typeface for the whole site: DIN 2014 (licensed, Adobe Fonts). Three weights, each with one job: Bold for buttons, Demi for headings and labels, Regular for everything you read. Every size is a whole pixel on three tiers — Desktop (1025px and up), Tablet (761–1024px), Mobile (760px and down) — with nothing in between. Nothing below 14px.</p>
-    <div class="ds-type"><div class="ds-type__meta"><b>Hero</b><code>Desktop 76px</code><code>Tablet 56px</code><code>Mobile 42px</code><code>Demi</code></div><div class="ds-type__s" style="font-family:var(--font-din);font-size:var(--t-hero);font-weight:600;line-height:1.04;text-transform:none;">Beverly Hills Car Club</div></div>
-<div class="ds-type"><div class="ds-type__meta"><b>Section heading · H2</b><code>Desktop 34px</code><code>Tablet 30px</code><code>Mobile 24px</code><code>Demi</code></div><div class="ds-type__s" style="font-family:var(--font-din);font-size:var(--t-h2);font-weight:600;line-height:1.04;text-transform:none;">Featured Classics</div></div>
-<div class="ds-type"><div class="ds-type__meta"><b>Section heading, caps</b><code>Desktop 34px</code><code>Tablet 30px</code><code>Mobile 24px</code><code>Demi</code></div><div class="ds-type__s" style="font-family:var(--font-din);font-size:var(--t-h2);font-weight:600;line-height:1.04;text-transform:none;">WE BUY CLASSIC CARS!</div></div>
-<div class="ds-type"><div class="ds-type__meta"><b>Caps heading</b><code>Desktop 30px</code><code>Tablet 26px</code><code>Mobile 22px</code><code>Demi</code><code>caps</code></div><div class="ds-type__s" style="font-family:var(--font-din);font-size:var(--t-caps);font-weight:600;line-height:1.15;text-transform:uppercase;letter-spacing:.08em;">Alex Manos, Founder</div></div>
-<div class="ds-type"><div class="ds-type__meta"><b>Hero subline</b><code>Desktop 28px</code><code>Tablet 24px</code><code>Mobile 20px</code><code>Regular</code></div><div class="ds-type__s" style="font-family:var(--font-din);font-size:var(--t-hsub);font-weight:400;line-height:1.45;text-transform:none;">The world&#x27;s largest dealer of classic cars</div></div>
-<div class="ds-type"><div class="ds-type__meta"><b>Sub-heading · H3</b><code>Desktop 26px</code><code>Tablet 22px</code><code>Mobile 20px</code><code>Demi</code></div><div class="ds-type__s" style="font-family:var(--font-din);font-size:var(--t-h3);font-weight:600;line-height:1.15;text-transform:none;">Since 2009</div></div>
-<div class="ds-type"><div class="ds-type__meta"><b>Quote</b><code>Desktop 26px</code><code>Tablet 22px</code><code>Mobile 20px</code><code>Regular</code></div><div class="ds-type__s" style="font-family:var(--font-din);font-size:var(--t-h3);font-weight:400;line-height:1.3;text-transform:none;">“I’ve been buying and selling the world’s finest classic cars.”</div></div>
-<div class="ds-type"><div class="ds-type__meta"><b>Search intro</b><code>Desktop 24px</code><code>Tablet 22px</code><code>Mobile 18px</code><code>Demi</code></div><div class="ds-type__s" style="font-family:var(--font-din);font-size:var(--t-intro);font-weight:600;line-height:1.15;text-transform:none;">Find your dream car, today!</div></div>
-<div class="ds-type"><div class="ds-type__meta"><b>Lead</b><code>Desktop 22px</code><code>Tablet 20px</code><code>Mobile 18px</code><code>Regular</code></div><div class="ds-type__s" style="font-family:var(--font-din);font-size:var(--t-lead);font-weight:400;line-height:1.3;text-transform:none;">Real Sellers, Real Results, Great Service!</div></div>
-<div class="ds-type"><div class="ds-type__meta"><b>Body large</b><code>Desktop 20px</code><code>Tablet 18px</code><code>Mobile 17px</code><code>Regular</code></div><div class="ds-type__s" style="font-family:var(--font-din);font-size:var(--t-body-lg);font-weight:400;line-height:1.75;text-transform:none;">From one classic car to an entire collection; Alex personally reviews every car offered.</div></div>
-<div class="ds-type"><div class="ds-type__meta"><b>Card title</b><code>Desktop 18px</code><code>Tablet 16px</code><code>Mobile 16px</code><code>Demi</code></div><div class="ds-type__s" style="font-family:var(--font-din);font-size:var(--t-card);font-weight:600;line-height:1.3;text-transform:none;">1962 Jaguar XKE Series I Roadster</div></div>
-<div class="ds-type"><div class="ds-type__meta"><b>Review</b><code>Desktop 18px</code><code>Tablet 17px</code><code>Mobile 16px</code><code>Regular</code></div><div class="ds-type__s" style="font-family:var(--font-din);font-size:var(--t-quote);font-weight:400;line-height:1.5;text-transform:none;">“Alex is true to his word, fast and smooth.”</div></div>
-<div class="ds-type"><div class="ds-type__meta"><b>Body / price</b><code>Desktop 17px</code><code>Tablet 16px</code><code>Mobile 16px</code><code>Regular</code></div><div class="ds-type__s" style="font-family:var(--font-din);font-size:var(--t-body);font-weight:400;line-height:1.6;text-transform:none;">Every car is personally handpicked by Alex Manos.</div></div>
-<div class="ds-type"><div class="ds-type__meta"><b>Button</b><code>Desktop 17px</code><code>Tablet 16px</code><code>Mobile 16px</code><code>Bold</code></div><div class="ds-type__s" style="font-family:var(--font-din);font-size:var(--t-body);font-weight:700;line-height:1.2;text-transform:none;">Sell Your Car</div></div>
-<div class="ds-type"><div class="ds-type__meta"><b>Label, caps</b><code>Desktop 16px</code><code>Tablet 16px</code><code>Mobile 16px</code><code>Demi</code><code>caps</code></div><div class="ds-type__s" style="font-family:var(--font-din);font-size:16px;font-weight:600;line-height:1.2;text-transform:uppercase;letter-spacing:.08em;">What our customers are saying</div></div>
-<div class="ds-type"><div class="ds-type__meta"><b>Small / UI</b><code>Desktop 15px</code><code>Tablet 15px</code><code>Mobile 14px</code><code>Regular</code></div><div class="ds-type__s" style="font-family:var(--font-din);font-size:var(--t-ui);font-weight:400;line-height:1.5;text-transform:none;">Mon–Fri 8:30am–5:30pm · Sat 10am–4pm</div></div>
-<div class="ds-type"><div class="ds-type__meta"><b>Caption</b><code>Desktop 14px</code><code>Tablet 14px</code><code>Mobile 14px</code><code>smallest</code></div><div class="ds-type__s" style="font-family:var(--font-din);font-size:14px;font-weight:400;line-height:1.3;text-transform:none;">Stock #17753</div></div>
+    <p class="ds-note">One typeface for the whole site: DIN 2014 (licensed, Adobe Fonts). Six sizes, no others — each a whole pixel on Desktop (1025px and up), Tablet (761–1024px) and Mobile (760px and down). Inside a size, weight does the work: Bold for buttons, Demi for headings, labels and card titles, Regular for everything you read. Nothing below 14px.</p>
+    <div class="ds-type"><div class="ds-type__meta"><b>XL</b><code>Desktop 76px</code><code>Tablet 56px</code><code>Mobile 42px</code><code>Hero title</code></div><div class="ds-type__s" style="font-family:var(--font-din);font-size:var(--s-xl);font-weight:600;line-height:1.04;text-transform:none;">Beverly Hills Car Club</div></div>
+<div class="ds-type"><div class="ds-type__meta"><b>L</b><code>Desktop 34px</code><code>Tablet 30px</code><code>Mobile 24px</code><code>Section headings</code></div><div class="ds-type__s" style="font-family:var(--font-din);font-size:var(--s-l);font-weight:600;line-height:1.04;text-transform:none;">Featured Classics</div></div>
+<div class="ds-type"><div class="ds-type__meta"><b>M</b><code>Desktop 26px</code><code>Tablet 22px</code><code>Mobile 20px</code><code>Caps headings, Since 2009, by Alex Manos, hero subline, Find your dream car</code></div><div class="ds-type__s" style="font-family:var(--font-din);font-size:var(--s-m);font-weight:600;line-height:1.15;text-transform:none;">ALEX MANOS, FOUNDER · Since 2009</div></div>
+<div class="ds-type"><div class="ds-type__meta"><b>S</b><code>Desktop 20px</code><code>Tablet 18px</code><code>Mobile 18px</code><code>Quote, paragraphs, Real Sellers line, contact line</code></div><div class="ds-type__s" style="font-family:var(--font-din);font-size:var(--s-s);font-weight:400;line-height:1.5;text-transform:none;">From one classic car to an entire collection; Alex personally reviews every car offered.</div></div>
+<div class="ds-type"><div class="ds-type__meta"><b>Base</b><code>Desktop 16px</code><code>Tablet 16px</code><code>Mobile 16px</code><code>Card titles (Demi), reviews, buttons (Bold), prices, menu, links, footer</code></div><div class="ds-type__s" style="font-family:var(--font-din);font-size:var(--s-base);font-weight:400;line-height:1.6;text-transform:none;">Every car is personally handpicked by Alex Manos.</div></div>
+<div class="ds-type"><div class="ds-type__meta"><b>Caption</b><code>Desktop 14px</code><code>Tablet 14px</code><code>Mobile 14px</code><code>Stock number, review credits, small notes</code></div><div class="ds-type__s" style="font-family:var(--font-din);font-size:var(--s-cap);font-weight:400;line-height:1.4;text-transform:none;">Stock #17753</div></div>
   </section>
 
   <section class="ds-sec">
@@ -2105,7 +2102,7 @@ body { background: var(--dark); color: var(--cream); }
     <ul class="ds-rules">
       <li>Change a role, never one element. A heading that needs to be bigger means every heading of that role gets bigger.</li>
       <li>A caps heading sits 16px above the line under it; a heading sits 12px above its text.</li>
-      <li>One typeface, DIN 2014: Bold for buttons, Demi for headings and labels, Regular for text. Sizes are whole pixels.</li>
+      <li>One typeface, DIN 2014, six sizes. A new piece of text takes one of the six; it never gets a size of its own.</li>
       <li>Inside a group is always tighter than between groups.</li>
       <li>No text below 14px. No red text on dark.</li>
       <li>Photos keep their proportions; bands are not cropped to save height.</li>
