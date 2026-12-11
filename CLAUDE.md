@@ -22,3 +22,8 @@ generated from the current index by `python tools/build-ds.py`. Re-run it after 
 - **Logos and badges:** never cropped. Keep at least 14–16px of air to neighbours.
 - **Client messages:** firm, without asking for approval. Links go at the end when the client has to
   read the body first.
+- **Mobile QA:** check at a real phone's visible height too (~390x660 under the browser bars), not only
+  390x844. Open the burger menu and tap the links. Desktop is approved; mobile fixes stay inside
+  `max-width: 760px`.
+- **Mobile hero:** plays `assets/video/bhcc-film-mobile.mp4`, a vertical cut of the 24–118s window cropped per
+  shot. The still under it is that file's first frame. The menu, when open, covers the full screen.
