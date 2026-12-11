@@ -2525,8 +2525,12 @@
        — solid maroon, red edge, white text, full width — like Sell Your Car on the phone. */
   .hdr.is-open { position: fixed; top: 0; left: 0; right: 0; height: 100dvh; overflow-y: auto; overscroll-behavior: contain; background: var(--dark); }
   html:has(.hdr.is-open) { overflow: hidden; }
-  .hdr.is-open { display: flex; flex-direction: column; }
-  .hdr.is-open .hdr__mobile { flex: 1 0 auto; }          /* the drawer runs to the bottom: no seam under it */
+  /* ONE surface, edge to edge: the header bar and the drawer share the graphite. (A flex column here once
+     shrank the bar to its content and pulled the close cross and the phone into the middle — never again;
+     and the bar's scrim gradient, there for white icons over the video, is switched off while open, or the
+     top reads black over a grey drawer.) */
+  .hdr.is-open::before { opacity: 0; }
+  .hdr.is-open .hdr__mobile { background: transparent; }
   html:has(.hdr.is-open) .chat { display: none; }        /* the chat bubble sat on top of the open menu */
   .hdr.is-open .hdr__mobile .hdr__phone { display: flex; width: 100%; height: 48px; margin: var(--sp-3) 0 0; padding: 0 var(--sp-3);
     border-radius: 8px; background: var(--sell-maroon); border: 1.5px solid var(--accent-red); color: #fff; font-weight: 700; }
