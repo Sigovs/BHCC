@@ -1,0 +1,36 @@
+/* Price block, variant A. One component, three widths. */
+.pb { margin: 0; color: #000; text-transform: uppercase; font-family: 'Avenir-Medium', Arial, sans-serif; text-align: left; }
+.pb__r { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 15px; line-height: 24px; }
+.pb dt, .pb dd { margin: 0; font-weight: 400; line-height: inherit; white-space: nowrap; }
+.pb__listed { color: #444; }
+.pb__sale { color: #cd0202; font-family: 'Avenir-Black', Arial, sans-serif; }
+.pb__fee { font-size: 14px; color: #5c5c5c; text-transform: none; font-family: 'Avenir-Roman', Arial, sans-serif; }
+.pb__total { margin-top: 7px; padding-top: 8px; border-top: 1px solid #9a9a9a; font-family: 'Avenir-Black', Arial, sans-serif; font-size: 17px; line-height: 28px; }
+.pb__total dd { font-size: 25px; }
+
+/* VDP: inside the first cell of the spec table */
+#leaders tr.pb-row td { padding: 12px 10px 10px; }
+
+/* SRP: right-hand column, description on the left */
+div.inventory-section .car-col .carInfo .pb-col { float: right; width: 250px; margin: 0 0 10px 26px; }
+.pb-col .monthly_payment { margin: 6px 0 0; }
+.pb-col .monthly_payment_inner { margin-right: 0; padding: 3px 6px; }
+div.inventory-section .car-col .carInfo .info { overflow: hidden; }
+
+/* Homepage: narrow card, so the total takes two lines; every block is as tall as a sale one, totals line up */
+.pb--home { display: flex; flex-direction: column; justify-content: flex-end; min-height: 126px; }
+.featured_cars .car .detail a.more { margin-top: -27px; }
+.featured_cars .car .detail .title { margin-bottom: 6px; }
+.pb--home .pb__r { font-size: 14px; line-height: 21px; }
+.pb--home .pb__total { display: block; font-size: 14px; line-height: 20px; }
+.pb--home .pb__total dd { font-size: 23px; line-height: 27px; }
+
+/* Related Vehicles on the VDP */
+.rel-fee td { color: #5c5c5c; text-transform: none; font-size: 14px !important; }
+
+@media (max-width: 767px) {
+  div.inventory-section .car-col .carInfo .pb-col { float: none; width: auto; margin: 10px 0 12px; }
+  .lastinstock-m { margin: 0 0 12px; }
+}
+.rel-total td { font-family: 'Avenir-Black', Arial, sans-serif; font-size: 16px !important; line-height: 26px; }
+.rel-total td + td { font-size: 18px !important; white-space: nowrap; }

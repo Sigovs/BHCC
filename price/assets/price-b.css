@@ -1,0 +1,70 @@
+/* Price block, variant B: a price bar. Reads left to right and ends in a dark TOTAL PRICE plate. */
+.pq { margin: 0; display: flex; align-items: stretch; background: #e6e6e6; color: #222; text-transform: uppercase; text-align: left;
+  font-family: 'Avenir-Medium', Arial, sans-serif; }
+.pq__r { position: relative; display: flex; flex-direction: column; justify-content: center; flex: 1 1 auto; padding: 10px 14px; white-space: nowrap; }
+.pq dt, .pq dd { margin: 0; font-weight: 400; }
+.pq dt { font-size: 14px; line-height: 18px; }
+.pq dd { font-size: 20px; line-height: 26px; }
+.pq__listed { color: #505050; }
+.pq__sale { color: #c00000; }
+.pq__sale dd, .pq__total { font-family: 'Avenir-Black', Arial, sans-serif; }
+.pq__fee { color: #555; font-family: 'Avenir-Roman', Arial, sans-serif; text-transform: none; }
+.pq__fee dd { font-size: 16px; }
+.pq__total { background: #2d3436; color: #fff; }
+/* + and = sit on the joints */
+.pq__fee::before, .pq__total::before { position: absolute; left: 0; top: 50%; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%;
+  background: #fff; color: #222; font: 700 17px/24px Arial, sans-serif; text-align: center; box-shadow: 0 0 0 1px #bdbdbd; }
+.pq__fee::before { content: "+"; }
+.pq__total::before { content: "="; }
+.pq__fee, .pq__total { padding-left: 24px; }
+
+/* VDP: full-width bar above the table and the photo */
+.pq--vdp { margin: 0 4px 22px; clear: both; }
+.pq--vdp .pq__r { padding: 14px 24px; }
+.pq--vdp .pq__fee, .pq--vdp .pq__total { padding-left: 34px; }
+.pq--vdp dd { font-size: 25px; line-height: 32px; }
+.pq--vdp .pq__fee dd { font-size: 18px; }
+.pq--vdp .pq__total dt { font-size: 16px; }
+.pq--vdp .pq__total dd { font-size: 36px; line-height: 42px; }
+
+/* SRP: bar between the car name and the description */
+.pq--srp { margin: 2px 0 10px; }
+.pq--srp .pq__r { padding: 8px 10px; }
+.pq--srp .pq__fee, .pq--srp .pq__total { padding-left: 18px; }
+.pq--srp dd { font-size: 17px; line-height: 24px; }
+.pq--srp .pq__fee dd { font-size: 15px; }
+.pq--srp .pq__total dd { font-size: 24px; line-height: 28px; }
+
+/* Narrow places: lines on grey, the plate underneath */
+.pq--home { flex-direction: column; justify-content: flex-end; min-height: 138px; margin: 0 -10px -15px; background: none; }
+.featured_cars .car .detail .title { margin-bottom: 6px; }
+.pq--home .pq__r { flex: none; flex-direction: row; justify-content: space-between; align-items: baseline; padding: 0 10px; }
+.pq--home dt, .pq--home dd, .pq--home .pq__fee dd { font-size: 14px; line-height: 21px; }
+.pq--home .pq__r::before { content: none; }
+.pq--home .pq__total { display: block; margin-top: 8px; padding: 8px 10px 9px; }
+.pq--home .pq__total dd { font-size: 24px; line-height: 29px; }
+.featured_cars .car .detail { padding-bottom: 0; }
+.featured_cars .car .detail a.more { position: relative; margin: -23px 0 0; filter: brightness(0) invert(1); }
+
+.rel-fee td { color: #5c5c5c; text-transform: none; font-size: 14px !important; }
+.rel-total td { font-family: 'Avenir-Black', Arial, sans-serif; font-size: 16px !important; line-height: 26px; }
+.rel-total td + td { font-size: 18px !important; white-space: nowrap; }
+
+@media (max-width: 767px) {
+  .pq--vdp, .pq--srp { display: block; padding-top: 10px; }
+  .pq--vdp .pq__r, .pq--srp .pq__r { flex-direction: row; justify-content: space-between; align-items: baseline; padding: 0 14px; }
+  .pq--vdp dt, .pq--srp dt { font-size: 15px; line-height: 25px; }
+  .pq--vdp dd, .pq--srp dd { font-size: 16px; line-height: 25px; }
+  .pq--vdp .pq__fee dt, .pq--srp .pq__fee dt, .pq--vdp .pq__fee dd, .pq--srp .pq__fee dd { font-size: 14px; }
+  .pq--vdp .pq__r::before, .pq--srp .pq__r::before { content: none; }
+  .pq--vdp .pq__total, .pq--srp .pq__total { align-items: center; margin-top: 10px; padding: 10px 14px; }
+  .pq--vdp .pq__total dt, .pq--srp .pq__total dt { font-size: 17px; }
+  .pq--vdp .pq__total dd, .pq--srp .pq__total dd { font-size: 28px; line-height: 32px; }
+  .pq--srp { margin: 10px 0 12px; }
+  .lastinstock-m { margin: 0 0 12px; }
+}
+/* monthly payment shares the line with the description, so the card keeps its height */
+@media (min-width: 768px) {
+  .car-col .monthly_payment { float: right; width: auto; margin: 0 0 4px 14px; }
+  .car-col .monthly_payment_inner { margin-right: 0; padding: 3px 6px; }
+}

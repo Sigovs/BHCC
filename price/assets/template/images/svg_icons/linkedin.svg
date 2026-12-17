@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12">
+  <g id="Group_8" data-name="Group 8" transform="translate(-569 -125)">
+    <rect id="Rectangle_4" data-name="Rectangle 4" width="12" height="12" rx="1" transform="translate(569 125)" fill="#0e76a8"/>
+    <g id="Group_5" data-name="Group 5" transform="translate(570.341 126.582)">
+      <path id="Fill-182" d="M18.149,20.1A1.053,1.053,0,1,0,17,19.049,1.1,1.1,0,0,0,18.149,20.1" transform="translate(-17 -18)" fill="#fff" fill-rule="evenodd"/>
+      <path id="Fill-183" d="M18,34.941h2.06V29H18Z" transform="translate(-17.737 -26.105)" fill="#fff" fill-rule="evenodd"/>
+      <path id="Fill-184" d="M31.057,30.9c0-.681.322-1.348,1.093-1.348s.96.666.96,1.331v3.245h2.051V30.751c0-2.347-1.387-2.751-2.24-2.751a2.085,2.085,0,0,0-1.864.987v-.8H29v5.941h2.057Z" transform="translate(-25.842 -25.369)" fill="#fff" fill-rule="evenodd"/>
+    </g>
+  </g>
+</svg>
