@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Build design-system-v2.html FROM index16.html — re-run after any change to index16 so the
-design system never drifts from the page. Styles are copied verbatim from index16's <style>;
-components are the page's own markup. (Was index15 until round 16, Dec 2026: DIN 2014.)"""
+"""Build design-system-v2.html FROM index17.html — re-run after any change to index17 so the
+design system never drifts from the page. Styles are copied verbatim from index17's <style>;
+components are the page's own markup. (index15 until round 16, index16 until round 17, Dec 17 2026:
+the price block with documentation fee and total.)"""
 import re, pathlib, html as H
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-src = (ROOT / 'index16.html').read_text(encoding='utf-8')
+src = (ROOT / 'index17.html').read_text(encoding='utf-8')
 style = src[src.index('<style>') + 7: src.index('</style>')]
 style = re.sub(r'/\*.*?\*/', '', style, flags=re.S)   # no working notes in the client-facing page
 
-def grab(start_pat, tag):
-    i = src.index(start_pat)
+def grab(start_pat, tag, after=0):
+    i = src.index(start_pat, after)
     depth, j = 0, i
     open_re, close_re = re.compile(rf'<{tag}\b'), re.compile(rf'</{tag}>')
     while True:
@@ -22,7 +23,8 @@ def grab(start_pat, tag):
             if depth == 0:
                 return src[i:j]
 
-card = grab('<article class="card feat__item">', 'article')
+card = grab('<article class="card feat__item">', 'article')            # 1962 Jaguar XKE, on sale
+card2 = grab('<article class="card feat__item">', 'article', src.index(card) + len(card))  # regular price
 search = grab('<div class="searchbar__in">', 'div')
 lang = grab('<li class="has-menu lang">', 'li')
 subscribe = grab('<form class="news__subscribe"', 'form')
@@ -138,6 +140,8 @@ body {{ background: var(--dark); color: var(--cream); }}
 .ds-sp small {{ color: var(--ink-soft-on-dark); font-size: .875rem; }}
 .ds-frame {{ border-radius: 12px; border: 1px dashed rgba(239,236,228,.14); padding: 24px; }}
 .ds-card {{ width: min(320px, 100%); }}
+.ds-cards {{ display: flex; flex-wrap: wrap; gap: 30px; }}
+.ds-cards .card {{ height: 100%; }}
 .ds-lang {{ list-style: none; margin: 0; padding: 0; }}
 .ds-lang .hdr__nav {{ display: block !important; }}
 .ds-lang .lang__menu {{ position: static !important; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; transform: none !important; margin-top: 12px; }}
@@ -229,8 +233,9 @@ body {{ background: var(--dark); color: var(--cream); }}
 
   <section class="ds-sec">
     <h2>Car card</h2>
-    <p class="ds-note">Stock number always visible on the photo, lower left. Name, then View Details and price on one line — no description. Photo → name and name → View Details are the same distance.</p>
-    <div class="section--featured"><div class="ds-card">{card}</div></div>
+    <p class="ds-note">Stock number always visible on the photo, lower left. Name, then the price block, then View Details — no description.</p>
+    <p class="ds-note">Price block (California CARS Act): PRICE, then Documentation fee $85 smaller and muted, then a rule and TOTAL PRICE, the largest line of the block. A car on sale shows LISTED struck through and SALE in red instead of PRICE. Totals and View Details line up across a row.</p>
+    <div class="section--featured ds-cards"><div class="ds-card">{card}</div><div class="ds-card">{card2}</div></div>
   </section>
 
   <section class="ds-sec">
